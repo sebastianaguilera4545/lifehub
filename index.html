@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE7;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15);
+    --text: #1A1814;
+    --text-2: #6B6760;
+    --text-3: #A8A49E;
+    --green: #2D6A4F;
+    --green-bg: #EAF4EE;
+    --blue: #1B4F8A;
+    --blue-bg: #E8F0FA;
+    --amber: #7A4F1E;
+    --amber-bg: #FAF0E0;
+    --accent: #1A1814;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+  }
+
+  .wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--text-3);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 2px;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .tab {
+    padding: 7px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadein 0.2s ease; }
+
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .row:last-child { border-bottom: none; }
+
+  .rname { color: var(--text-2); font-size: 14px; }
+  .rval { font-weight: 500; font-size: 14px; white-space: nowrap; }
+  .rnote { font-size: 11px; color: var(--text-3); margin-top: 2px; text-align: right; }
+
+  .highlight {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+
+  .highlight .hl-label { font-weight: 500; }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+
+  .metric.accent { border-left: 3px solid var(--green); }
+
+  .mlabel { font-size: 11px; color: var(--text-3); margin-bottom: 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .mval { font-size: 22px; font-weight: 500; font-family: 'DM Serif Display', serif; }
+  .mval.green { color: var(--green); }
+  .msub { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-left: 7px;
+    font-weight: 500;
+  }
+
+  .b-green { background: var(--green-bg); color: var(--green); }
+  .b-blue { background: var(--blue-bg); color: var(--blue); }
+  .b-amber { background: var(--amber-bg); color: var(--amber); }
+  .b-muted { background: var(--surface2); color: var(--text-3); }
+
+  .tip {
+    border-left: 2px solid var(--border-strong);
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.7;
+    border-radius: 0;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .pillar-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+  .pillar-icon { font-size: 20px; margin-bottom: 10px; }
+  .pillar-title { font-size: 15px; font-weight: 500; margin-bottom: 5px; font-family: 'DM Serif Display', serif; }
+  .pillar-sub { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+
+  .status { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .s-done { background: #2D6A4F; }
+  .s-soon { background: #C4902A; }
+  .s-empty { background: #C8C4BE; }
+
+  .coming {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text-3);
+  }
+
+  .coming-icon { font-size: 36px; margin-bottom: 1rem; opacity: 0.4; }
+  .coming h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-2); margin-bottom: 0.5rem; font-weight: 400; }
+  .coming p { font-size: 13px; max-width: 280px; margin: 0 auto; line-height: 1.7; }
+
+  @media (max-width: 540px) {
+    .overview-grid { grid-template-columns: 1fr; }
+    .tab { padding: 7px 13px; font-size: 12px; }
+    .shell { padding: 1.5rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <div class="wordmark">Life Hub</div>
+    <div class="tagline">Finances · Mind · Body</div>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('overview')">Overview</button>
+    <button class="tab" onclick="showTab('finances')">Finances</button>
+    <button class="tab" onclick="showTab('mind')">Mind</button>
+    <button class="tab" onclick="showTab('body')">Body</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="tab-overview" class="tab-content active">
+    <div class="overview-grid">
+      <div class="pillar-card" onclick="showTab('finances')">
+        <div class="pillar-icon">📊</div>
+        <div class="pillar-title">Finances</div>
+        <div class="pillar-sub"><span class="status s-done"></span>Budget built · $3,118/mo buffer</div>
+      </div>
+      <div class="pillar-card" onclick="showTab('mind')">
+        <div class="pillar-icon">🧠</div>
+        <div class="pillar-title">Mind</div>
+        <div class="pillar-sub"><span class="status s-soon"></span>Coming next</div>
+      </div>
+      <div class="pillar-card" onclick="showTab('body')">
+        <div class="pillar-icon">💪</div>
+        <div class="pillar-title">Body</div>
+        <div class="pillar-sub"><span class="status s-empty"></span>Not started yet</div>
+      </div>
+    </div>
+    <div class="tip">Tap any pillar to jump to it. Build out Mind and Body to complete your hub.</div>
+  </div>
+
+  <!-- FINANCES -->
+  <div id="tab-finances" class="tab-content">
+
+    <div class="section-label">Monthly snapshot</div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="mlabel">Take-home / mo</div>
+        <div class="mval">$5,092</div>
+        <div class="msub">bi-weekly actual</div>
+      </div>
+      <div class="metric">
+        <div class="mlabel">Fixed expenses</div>
+        <div class="mval">$1,974</div>
+        <div class="msub">rent, bills, food, phone</div>
+      </div>
+      <div class="metric accent">
+        <div class="mlabel">Monthly buffer</div>
+        <div class="mval green">$3,118</div>
+        <div class="msub">yours to deploy</div>
+      </div>
+    </div>
+
+    <div class="section-label">Fixed expenses</div>
+    <div class="card">
+      <div class="row"><span class="rname">Rent</span><span class="rval">$1,300</span></div>
+      <div class="row"><span class="rname">Utilities</span><span class="rval">$200</span></div>
+      <div class="row"><span class="rname">Groceries</span><span class="rval">$150</span></div>
+      <div class="row"><span class="rname">Transport (Uber)</span><span class="rval">$100</span></div>
+      <div class="row"><span class="rname">Phone (Mint Mobile)</span><span class="rval">$24</span></div>
+      <div class="row"><span class="rname">Fun / dining out</span><span class="rval">$200</span></div>
+      <div class="highlight"><span class="hl-label">Total fixed</span><span class="rval">$1,974</span></div>
+    </div>
+
+    <div class="section-label">Buffer allocation — aggressive saver</div>
+    <div class="card">
+      <div class="row">
+        <div><span class="rname">Emergency fund</span><span class="badge b-green">first</span></div>
+        <div style="text-align:right"><div class="rval">$500</div><div class="rnote">HYSA · goal $7,500</div></div>
+      </div>
+      <div class="row">
+        <div><span class="rname">Roth IRA</span><span class="badge b-blue">tax-free</span></div>
+        <div style="text-align:right"><div class="rval">$583</div><div class="rnote">maxes $7,000/yr limit</div></div>
+      </div>
+      <div class="row">
+        <div><span class="rname">Brokerage / index funds</span><span class="badge b-blue">invest</span></div>
+        <div style="text-align:right"><div class="rval">$500</div><div class="rnote">VOO / VTI</div></div>
+      </div>
+      <div class="row">
+        <div><span class="rname">401k contribution</span><span class="badge b-muted">TBD day one</span></div>
+        <div style="text-align:right"><div class="rval">TBD</div><div class="rnote">12% employer match</div></div>
+      </div>
+      <div class="row">
+        <div><span class="rname">Flex / lifestyle</span><span class="badge b-amber">enjoy</span></div>
+        <div style="text-align:right"><div class="rval">$300</div><div class="rnote">travel, gear, experiences</div></div>
+      </div>
+      <div class="row">
+        <div><span class="rname">Checking pad</span></div>
+        <div style="text-align:right"><div class="rval">$235</div><div class="rnote">untouched buffer</div></div>
+      </div>
+      <div class="highlight"><span class="hl-label">Total allocated</span><span class="rval">$3,118</span></div>
+    </div>
+
+    <div class="section-label">Signing bonus — one-time deployment</div>
+    <div class="card">
+      <div class="row"><span class="rname">After tax (~25%)</span><span class="rval">~$5,600</span></div>
+      <div class="row">
+        <div><span class="rname">Wipe credit card debt</span><span class="badge b-green">day one</span></div>
+        <span class="rval">−$2,400</span>
+      </div>
+      <div class="row">
+        <span class="rname">Emergency fund head start</span>
+        <span class="rval">−$3,200</span>
+      </div>
+      <div class="highlight"><span class="hl-label">Remaining</span><span class="rval" style="color:var(--green);">$0 — fully deployed</span></div>
+    </div>
+
+    <div class="tip">Once your emergency fund hits $7,500 (~8 months with bonus head start), redirect that $500/month into your brokerage. Your investing rate jumps to $1,083/month.</div>
+
+  </div>
+
+  <!-- MIND -->
+  <div id="tab-mind" class="tab-content">
+    <div class="coming">
+      <div class="coming-icon">🧠</div>
+      <h3>Mind — coming next</h3>
+      <p>Learning, reading, focus habits, journaling, and mental structure — being built out now.</p>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div id="tab-body" class="tab-content">
+    <div class="coming">
+      <div class="coming-icon">💪</div>
+      <h3>Body — coming soon</h3>
+      <p>Training, sleep, nutrition habits, and recovery — your physical structure.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    const idx = ['overview','finances','mind','body'].indexOf(name);
+    document.querySelectorAll('.tab')[idx].classList.add('active');
+  }
+</script>
+</body>
+</html>
